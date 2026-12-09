@@ -3,7 +3,7 @@ Contributors: ellaguno
 Tags: users, email, reactivation, engagement
 Requires at least: 5.0
 Tested up to: 6.6.2
-Stable tag: 1.1.0
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,3 +63,14 @@ Yes, the plugin comes with English by default and includes Spanish translations.
 
 = 1.0.0 =
 Initial release of the plugin
+
+= 1.2.0 =
+* We added message editor
+* Changed files structure to avoid a big php file
+* Fixes
+* Included info about the Cron and it's next date to send mails
+
+= 1.2.5 =
+* We included an HTML editor (TinyMCE) to customize the message
+* The posts structure changes so it is seen as up to 3 columns
+* Message sent is adapted to the screen

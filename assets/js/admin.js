@@ -1,82 +1,74 @@
 jQuery(document).ready(function($) {
-    // Manual send button
-    $('.send-reactivation-emails').on('click', function(e) {
-        e.preventDefault();
-        console.log('Send Emails Now clicked'); // Para depuración
-        
-        const $button = $(this);
-        const $spinner = $button.next('.spinner');
-        const $result = $('.manual-email-result'); // Agregamos referencia al div de resultado
-        
-        if (!confirm(userReactivation.confirmMessage)) {
-            return;
-        }
-        
+    // Test email button
+    $('#send-test-email').on('click', function() {
+        var $button = $(this);
+        var $spinner = $button.next('.spinner');
+        var $result = $('#test-result');
+
         $button.prop('disabled', true);
-        $spinner.addClass('is-active');
-        
+        $spinner.css('visibility', 'visible');
+
         $.ajax({
-            url: ajaxurl,
+            url: userReactivation.ajaxurl,
             type: 'POST',
             data: {
-                action: 'send_reactivation_emails_manual',
+                action: 'user_reactivation_test_email',
                 nonce: userReactivation.nonce
             },
             success: function(response) {
-                console.log('Response received:', response); // Para depuración
+                console.log('Test email response:', response);
                 if (response.success) {
-                    alert(response.data.message);
-                    $result.html('<div class="notice notice-success"><p>' + response.data.message + '</p></div>');
+                    $result.html('<div class="notice notice-success"><p>' + response.data + '</p></div>');
                 } else {
-                    alert(response.data?.message || userReactivation.error);
-                    $result.html('<div class="notice notice-error"><p>' + (response.data?.message || userReactivation.error) + '</p></div>');
+                    $result.html('<div class="notice notice-error"><p>' + (response.data || userReactivation.error) + '</p></div>');
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                console.error('Ajax error:', textStatus, errorThrown);
-                alert(userReactivation.error);
+                console.error('Ajax error:', jqXHR);
                 $result.html('<div class="notice notice-error"><p>' + userReactivation.error + '</p></div>');
             },
             complete: function() {
                 $button.prop('disabled', false);
-                $spinner.removeClass('is-active');
+                $spinner.css('visibility', 'hidden');
             }
         });
     });
-    
-    // Test email button
-    $('.send-test-email').on('click', function(e) {
-        e.preventDefault();
-        
-        const $button = $(this);
-        const $spinner = $button.next('.spinner');
-        const $result = $('.test-email-result');
-        
+
+    // Manual send button
+    $('#send-manual-emails').on('click', function() {
+        if (!confirm(userReactivation.confirmMessage)) {
+            return;
+        }
+
+        var $button = $(this);
+        var $spinner = $button.next('.spinner');
+        var $result = $('#manual-result');
+
         $button.prop('disabled', true);
-        $spinner.addClass('is-active');
-        $result.html(userReactivation.testEmailSending);
-        
+        $spinner.css('visibility', 'visible');
+
         $.ajax({
-            url: ajaxurl,
+            url: userReactivation.ajaxurl,
             type: 'POST',
             data: {
-                action: 'send_test_reactivation_email',
+                action: 'user_reactivation_manual_send',
                 nonce: userReactivation.nonce
             },
             success: function(response) {
+                console.log('Manual send response:', response);
                 if (response.success) {
                     $result.html('<div class="notice notice-success"><p>' + response.data.message + '</p></div>');
                 } else {
-                    $result.html('<div class="notice notice-error"><p>' + (response.data?.message || userReactivation.testEmailError) + '</p></div>');
+                    $result.html('<div class="notice notice-error"><p>' + (response.data || userReactivation.error) + '</p></div>');
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                console.error('Ajax error:', textStatus, errorThrown);
-                $result.html('<div class="notice notice-error"><p>' + userReactivation.testEmailError + '</p></div>');
+                console.error('Ajax error:', jqXHR);
+                $result.html('<div class="notice notice-error"><p>' + userReactivation.error + '</p></div>');
             },
             complete: function() {
                 $button.prop('disabled', false);
-                $spinner.removeClass('is-active');
+                $spinner.css('visibility', 'hidden');
             }
         });
     });
