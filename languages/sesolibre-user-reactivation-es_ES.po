@@ -1,0 +1,289 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SesoLibre User Reactivation 1.3.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 12:08-0600\n"
+"PO-Revision-Date: 2024-10-27 08:17-0600\n"
+"Last-Translator: Eduardo Llaguno\n"
+"Language-Team: Español\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
+
+#: sesolibre-user-reactivation.php:92
+msgid "Send reactivation emails to all matching inactive users now?"
+msgstr ""
+"¿Enviar ahora correos de reactivación a todos los usuarios inactivos que "
+"cumplan los criterios?"
+
+#: sesolibre-user-reactivation.php:93
+msgid "An error occurred. Please try again."
+msgstr "Ocurrió un error. Por favor intenta de nuevo."
+
+#: includes/class-email-sender.php:35 includes/class-email-sender.php:51
+msgid "Permission denied."
+msgstr "Permiso denegado."
+
+#: includes/class-email-sender.php:40
+msgid "Test email sent successfully!"
+msgstr "¡Correo de prueba enviado exitosamente!"
+
+#: includes/class-email-sender.php:42
+msgid "Failed to send test email."
+msgstr "Error al enviar el correo de prueba."
+
+#: includes/class-email-sender.php:56
+msgid "No inactive users found matching your criteria."
+msgstr "No se encontraron usuarios inactivos que coincidan con tus criterios."
+
+#: includes/class-email-sender.php:64
+#, php-format
+msgid ""
+"%d email queued. It will be sent in the background over the next few minutes."
+msgid_plural ""
+"%d emails queued. They will be sent in the background over the next few "
+"minutes."
+msgstr[0] "%d correo en cola. Se enviará en segundo plano en los próximos minutos."
+msgstr[1] "%d correos en cola. Se enviarán en segundo plano en los próximos minutos."
+
+#: includes/class-email-sender.php:204
+msgid "This unsubscribe link is not valid."
+msgstr "Este enlace para darse de baja no es válido."
+
+#: includes/class-email-sender.php:205
+msgid "Unsubscribe"
+msgstr "Darse de baja"
+
+#: includes/class-email-sender.php:213
+msgid ""
+"You have been unsubscribed and will not receive more reactivation emails "
+"from this site."
+msgstr ""
+"Te diste de baja y ya no recibirás más correos de reactivación de este sitio."
+
+#: includes/class-email-sender.php:214
+msgid "Unsubscribed"
+msgstr "Baja confirmada"
+
+#: includes/class-email-sender.php:244
+msgid "We miss you on our blog!"
+msgstr "¡Te extrañamos en nuestro blog!"
+
+#: includes/class-email-sender.php:286
+msgid ""
+"We hope you are doing well. We noticed it's been a while since you last "
+"wrote on our blog. We'd love to have your contributions again!"
+msgstr ""
+"Esperamos que estés bien. Notamos que ha pasado un tiempo desde tu última "
+"publicación en nuestro blog. ¡Nos encantaría tener tus contribuciones "
+"nuevamente!"
+
+#. translators: %s: the recipient's display name.
+#: includes/class-email-sender.php:317
+#, php-format
+msgid "Hi %s,"
+msgstr "Hola %s,"
+
+#: includes/class-email-sender.php:336
+msgid "Your latest posts:"
+msgstr "Tus últimas publicaciones:"
+
+#: includes/class-email-sender.php:354
+msgid "Latest blog posts:"
+msgstr "Últimas publicaciones del blog:"
+
+#: includes/class-email-sender.php:363
+msgid "We hope to see you back soon!"
+msgstr "¡Esperamos verte pronto de nuevo!"
+
+#. translators: %s: link to unsubscribe from these emails.
+#: includes/class-email-sender.php:366
+#, php-format
+msgid "You received this email because you have an account on this site. %s"
+msgstr "Recibiste este correo porque tienes una cuenta en este sitio. %s"
+
+#: includes/class-email-sender.php:367
+msgid "Unsubscribe from these emails"
+msgstr "Darme de baja de estos correos"
+
+#: includes/class-settings.php:29
+msgid "User Reactivation Settings"
+msgstr "Configuración de Reactivación de Usuarios"
+
+#: includes/class-settings.php:30
+msgid "User Reactivation"
+msgstr "Reactivación de Usuarios"
+
+#: includes/class-settings.php:50
+msgid "Email Settings"
+msgstr "Configuración de Correo"
+
+#: includes/class-settings.php:58
+msgid "User Selection"
+msgstr "Selección de Usuarios"
+
+#: includes/class-settings.php:66
+msgid "Email Sender Settings"
+msgstr "Configuración del Remitente"
+
+#: includes/class-settings.php:86
+msgid "Number of user's posts to include in the email (0-20)."
+msgstr "Número de entradas del usuario que se incluyen en el correo (0-20)."
+
+#: includes/class-settings.php:103
+msgid "Number of recent blog posts to include in the email (0-20)."
+msgstr ""
+"Número de entradas recientes del blog que se incluyen en el correo (0-20)."
+
+#: includes/class-settings.php:113
+msgid "Number of User Posts"
+msgstr "Entradas del usuario"
+
+#: includes/class-settings.php:121
+msgid "Number of Blog Posts"
+msgstr "Entradas del blog"
+
+#: includes/class-settings.php:128
+msgid "Automatic Sending"
+msgstr "Envío Automático"
+
+#: includes/class-settings.php:136
+msgid "Inactivity Period (days)"
+msgstr "Período de Inactividad (días)"
+
+#: includes/class-settings.php:144
+msgid "Minimum days between emails"
+msgstr "Días mínimos entre correos"
+
+#: includes/class-settings.php:152
+msgid "Custom Message"
+msgstr "Mensaje Personalizado"
+
+#: includes/class-settings.php:161
+msgid "User Roles to Include"
+msgstr "Roles de Usuario a Incluir"
+
+#: includes/class-settings.php:169
+msgid "Only Users with Posts"
+msgstr "Solo Usuarios con Publicaciones"
+
+#: includes/class-settings.php:178
+msgid "Sender Name"
+msgstr "Nombre del Remitente"
+
+#: includes/class-settings.php:186
+msgid "Sender Email"
+msgstr "Correo del Remitente"
+
+#: includes/class-settings.php:267
+msgid "Enable automatic weekly emails"
+msgstr "Habilitar envío automático semanal"
+
+#: includes/class-settings.php:279
+msgid "Number of days without posts to consider a user inactive"
+msgstr "Número de días sin publicaciones para considerar a un usuario inactivo"
+
+#: includes/class-settings.php:291
+msgid ""
+"A user who already received an email will not get another one until this "
+"many days have passed. Users can unsubscribe with the link included in every "
+"email or from their profile."
+msgstr ""
+"Un usuario que ya recibió un correo no recibirá otro hasta que pase este "
+"número de días. Los usuarios pueden darse de baja con el enlace incluido en "
+"cada correo o desde su perfil."
+
+#: includes/class-settings.php:313
+msgid ""
+"Customize the message sent to inactive users. You can use {display_name} to "
+"include the user's name."
+msgstr ""
+"Personaliza el mensaje que se envía a los usuarios inactivos. Puedes usar "
+"{display_name} para incluir el nombre del usuario."
+
+#: includes/class-settings.php:345
+msgid "Only send emails to users who have published at least one post"
+msgstr ""
+"Solo enviar correos a usuarios que hayan publicado al menos una entrada"
+
+#: includes/class-settings.php:359
+msgid "Name that will appear as the sender of the reactivation emails"
+msgstr "Nombre que aparecerá como remitente de los correos de reactivación"
+
+#: includes/class-settings.php:373
+msgid ""
+"Email address that will be used as the sender of the reactivation emails"
+msgstr ""
+"Dirección de correo que se usará como remitente de los correos de "
+"reactivación"
+
+#: includes/class-settings.php:397
+msgid "Test Email"
+msgstr "Correo de Prueba"
+
+#: includes/class-settings.php:398
+msgid "Send a test email to check your settings."
+msgstr "Enviar un correo de prueba para verificar tu configuración."
+
+#: includes/class-settings.php:400
+msgid "Send Test Email"
+msgstr "Enviar Correo de Prueba"
+
+#: includes/class-settings.php:409
+msgid "Manual Email Send"
+msgstr "Envío Manual de Correos"
+
+#: includes/class-settings.php:410
+msgid ""
+"Click the button below to manually send reactivation emails to inactive "
+"users."
+msgstr ""
+"Haz clic en el botón de abajo para enviar manualmente correos de "
+"reactivación a usuarios inactivos."
+
+#: includes/class-settings.php:412
+msgid "Send Emails Now"
+msgstr "Enviar Correos Ahora"
+
+#: includes/class-settings.php:421
+msgid "Automatic Email Status"
+msgstr "Estado del envío automático"
+
+#: includes/class-settings.php:428
+msgid "Automatic sending:"
+msgstr "Envío automático:"
+
+#: includes/class-settings.php:429
+msgid "Enabled (weekly)"
+msgstr "Activado (semanal)"
+
+#: includes/class-settings.php:429
+msgid "Disabled"
+msgstr "Desactivado"
+
+#: includes/class-settings.php:432
+msgid "Next scheduled run:"
+msgstr "Próxima ejecución programada:"
+
+#: includes/class-settings.php:433
+msgid "Not scheduled"
+msgstr "No programado"
+
+#: includes/class-settings.php:436
+msgid "Emails waiting in the queue:"
+msgstr "Correos en cola:"
+
+#: includes/class-user-manager.php:117
+msgid "Reactivation emails"
+msgstr "Correos de reactivación"
+
+#: includes/class-user-manager.php:120
+msgid "Reminder emails"
+msgstr "Correos recordatorio"
+
+#: includes/class-user-manager.php:125
+msgid "Do not send me emails inviting me to write again"
+msgstr "No enviarme correos que me inviten a volver a escribir"

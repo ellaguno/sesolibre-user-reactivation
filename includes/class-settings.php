@@ -1,7 +1,14 @@
 <?php
 /**
- * Maneja la configuración y la interfaz de administración del plugin
+ * Settings page.
+ *
+ * @package SesoLibre_User_Reactivation
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class User_Reactivation_Settings {
     private static $instance = null;
 
@@ -15,15 +22,12 @@ class User_Reactivation_Settings {
     private function __construct() {
         add_action('admin_init', array($this, 'register_settings'));
         add_action('admin_menu', array($this, 'add_admin_menu'));
-        add_action('wp_ajax_send_test_reactivation_email', array($this, 'handle_test_email'));
-        add_action('wp_ajax_send_reactivation_emails_manual', array($this, 'handle_manual_send'));
-        add_action('wp_ajax_check_cron_status', array($this, 'handle_cron_check'));
     }
 
     public function add_admin_menu() {
         add_options_page(
-            esc_html__('User Reactivation Settings', 'recover-users'),
-            esc_html__('User Reactivation', 'recover-users'),
+            esc_html__('User Reactivation Settings', 'sesolibre-user-reactivation'),
+            esc_html__('User Reactivation', 'sesolibre-user-reactivation'),
             'manage_options',
             'user-reactivation',
             array($this, 'render_settings_page')
@@ -34,13 +38,16 @@ class User_Reactivation_Settings {
         register_setting(
             'user_reactivation_options',
             'user_reactivation_settings',
-            array($this, 'sanitize_settings')
+            array(
+                'type'              => 'array',
+                'sanitize_callback' => array($this, 'sanitize_settings'),
+            )
         );
 
         // Email Settings Section
         add_settings_section(
             'user_reactivation_email',
-            esc_html__('Email Settings', 'recover-users'),
+            esc_html__('Email Settings', 'sesolibre-user-reactivation'),
             null,
             'user-reactivation'
         );
@@ -48,7 +55,7 @@ class User_Reactivation_Settings {
         // User Selection Section
         add_settings_section(
             'user_reactivation_users',
-            esc_html__('User Selection', 'recover-users'),
+            esc_html__('User Selection', 'sesolibre-user-reactivation'),
             null,
             'user-reactivation'
         );
@@ -56,7 +63,7 @@ class User_Reactivation_Settings {
         // Email Sender Section
         add_settings_section(
             'user_reactivation_sender',
-            esc_html__('Email Sender Settings', 'recover-users'),
+            esc_html__('Email Sender Settings', 'sesolibre-user-reactivation'),
             null,
             'user-reactivation'
         );
@@ -76,7 +83,7 @@ class User_Reactivation_Settings {
                max="20"
                class="small-text">
         <p class="description">
-            <?php esc_html_e('Number of user\'s posts to include in the email (0-20).', 'recover-users'); ?>
+            <?php esc_html_e('Number of user\'s posts to include in the email (0-20).', 'sesolibre-user-reactivation'); ?>
         </p>
         <?php
     }
@@ -93,7 +100,7 @@ class User_Reactivation_Settings {
                max="20"
                class="small-text">
         <p class="description">
-            <?php esc_html_e('Number of recent blog posts to include in the email (0-20).', 'recover-users'); ?>
+            <?php esc_html_e('Number of recent blog posts to include in the email (0-20).', 'sesolibre-user-reactivation'); ?>
         </p>
         <?php
     }
@@ -103,7 +110,7 @@ class User_Reactivation_Settings {
         // En la sección de configuración de email
         add_settings_field(
             'user_posts_number',
-            esc_html__('Number of User Posts', 'recover-users'),
+            esc_html__('Number of User Posts', 'sesolibre-user-reactivation'),
             array($this, 'user_posts_number_callback'),
             'user-reactivation',
             'user_reactivation_email'
@@ -111,14 +118,14 @@ class User_Reactivation_Settings {
     
         add_settings_field(
             'recent_posts_number',
-            esc_html__('Number of Blog Posts', 'recover-users'),
+            esc_html__('Number of Blog Posts', 'sesolibre-user-reactivation'),
             array($this, 'recent_posts_number_callback'),
             'user-reactivation',
             'user_reactivation_email'
         );
         add_settings_field(
             'auto_send',
-            esc_html__('Automatic Sending', 'recover-users'),
+            esc_html__('Automatic Sending', 'sesolibre-user-reactivation'),
             array($this, 'auto_send_callback'),
             'user-reactivation',
             'user_reactivation_email'
@@ -126,15 +133,23 @@ class User_Reactivation_Settings {
 
         add_settings_field(
             'inactivity_days',
-            esc_html__('Inactivity Period (days)', 'recover-users'),
+            esc_html__('Inactivity Period (days)', 'sesolibre-user-reactivation'),
             array($this, 'inactivity_callback'),
             'user-reactivation',
             'user_reactivation_email'
         );
 
         add_settings_field(
+            'resend_days',
+            esc_html__('Minimum days between emails', 'sesolibre-user-reactivation'),
+            array($this, 'resend_callback'),
+            'user-reactivation',
+            'user_reactivation_email'
+        );
+
+        add_settings_field(
             'email_message',
-            esc_html__('Custom Message', 'recover-users'),
+            esc_html__('Custom Message', 'sesolibre-user-reactivation'),
             array($this, 'message_callback'),
             'user-reactivation',
             'user_reactivation_email'
@@ -143,7 +158,7 @@ class User_Reactivation_Settings {
         // User Selection fields
         add_settings_field(
             'user_roles',
-            esc_html__('User Roles to Include', 'recover-users'),
+            esc_html__('User Roles to Include', 'sesolibre-user-reactivation'),
             array($this, 'roles_callback'),
             'user-reactivation',
             'user_reactivation_users'
@@ -151,7 +166,7 @@ class User_Reactivation_Settings {
 
         add_settings_field(
             'only_authors',
-            esc_html__('Only Users with Posts', 'recover-users'),
+            esc_html__('Only Users with Posts', 'sesolibre-user-reactivation'),
             array($this, 'authors_callback'),
             'user-reactivation',
             'user_reactivation_users'
@@ -160,7 +175,7 @@ class User_Reactivation_Settings {
         // Sender Settings fields
         add_settings_field(
             'sender_name',
-            esc_html__('Sender Name', 'recover-users'),
+            esc_html__('Sender Name', 'sesolibre-user-reactivation'),
             array($this, 'sender_name_callback'),
             'user-reactivation',
             'user_reactivation_sender'
@@ -168,7 +183,7 @@ class User_Reactivation_Settings {
 
         add_settings_field(
             'sender_email',
-            esc_html__('Sender Email', 'recover-users'),
+            esc_html__('Sender Email', 'sesolibre-user-reactivation'),
             array($this, 'sender_email_callback'),
             'user-reactivation',
             'user_reactivation_sender'
@@ -182,6 +197,7 @@ class User_Reactivation_Settings {
         $fields = array(
             'auto_send' => 0,
             'inactivity_days' => 30,
+            'resend_days' => 30,
             'only_authors' => 0,
             'user_posts_number' => 5,
             'recent_posts_number' => 5,
@@ -190,9 +206,6 @@ class User_Reactivation_Settings {
             'sender_email' => '',
             'user_roles' => array()
         );
-    
-        // Debug para ver qué llega
-        user_reactivation_log('Datos recibidos para sanitizar: ' . print_r($input, true));
         
         // Sanitizar cada campo
         foreach ($fields as $field => $default) {
@@ -203,7 +216,8 @@ class User_Reactivation_Settings {
                     break;
                     
                 case 'inactivity_days':
-                    $sanitized[$field] = isset($input[$field]) ? absint($input[$field]) : $default;
+                case 'resend_days':
+                    $sanitized[$field] = isset($input[$field]) ? max(1, absint($input[$field])) : $default;
                     break;
                     
                 case 'user_posts_number':
@@ -229,7 +243,7 @@ class User_Reactivation_Settings {
                     if (isset($input[$field]) && is_array($input[$field])) {
                         $available_roles = array_keys(wp_roles()->roles);
                         foreach ($input[$field] as $role) {
-                            if (in_array($role, $available_roles)) {
+                            if (in_array($role, $available_roles, true)) {
                                 $sanitized[$field][] = $role;
                             }
                         }
@@ -237,9 +251,6 @@ class User_Reactivation_Settings {
                     break;
             }
         }
-    
-        // Debug para ver qué se va a guardar
-        user_reactivation_log('Datos sanitizados: ' . print_r($sanitized, true));
     
         return $sanitized;
     }
@@ -253,7 +264,7 @@ class User_Reactivation_Settings {
                name="user_reactivation_settings[auto_send]" 
                value="1" 
                <?php checked(1, $auto_send); ?>>
-        <p class="description"><?php esc_html_e('Enable automatic weekly emails', 'recover-users'); ?></p>
+        <p class="description"><?php esc_html_e('Enable automatic weekly emails', 'sesolibre-user-reactivation'); ?></p>
         <?php
     }
 
@@ -265,15 +276,25 @@ class User_Reactivation_Settings {
                name="user_reactivation_settings[inactivity_days]" 
                value="<?php echo esc_attr($days); ?>" 
                min="1">
-        <p class="description"><?php esc_html_e('Number of days without posts to consider a user inactive', 'recover-users'); ?></p>
+        <p class="description"><?php esc_html_e('Number of days without posts to consider a user inactive', 'sesolibre-user-reactivation'); ?></p>
         <?php
     }
 
 
+    public function resend_callback() {
+        $settings = user_reactivation_get_settings();
+        ?>
+        <input type="number"
+               name="user_reactivation_settings[resend_days]"
+               value="<?php echo esc_attr($settings['resend_days']); ?>"
+               min="1">
+        <p class="description"><?php esc_html_e('A user who already received an email will not get another one until this many days have passed. Users can unsubscribe with the link included in every email or from their profile.', 'sesolibre-user-reactivation'); ?></p>
+        <?php
+    }
+
     public function message_callback() {
         $options = get_option('user_reactivation_settings');
-        $message = isset($options['email_message']) ? $options['email_message'] : 
-            esc_html__('We hope you are doing well. We noticed it\'s been a while since you last wrote on our blog. We\'d love to have your contributions again!', 'recover-users');
+        $message = !empty($options['email_message']) ? $options['email_message'] : User_Reactivation_Email_Sender::default_message();
         
         // Configurar el editor
         $settings = array(
@@ -289,7 +310,7 @@ class User_Reactivation_Settings {
         
         ?>
         <p class="description">
-            <?php esc_html_e('Customize the message sent to inactive users. You can use {display_name} to include the user\'s name.', 'recover-users'); ?>
+            <?php esc_html_e('Customize the message sent to inactive users. You can use {display_name} to include the user\'s name.', 'sesolibre-user-reactivation'); ?>
         </p>
         <?php
     }
@@ -305,7 +326,7 @@ class User_Reactivation_Settings {
                 <input type="checkbox" 
                        name="user_reactivation_settings[user_roles][]" 
                        value="<?php echo esc_attr($role); ?>"
-                       <?php checked(in_array($role, $selected_roles)); ?>>
+                       <?php checked(in_array($role, (array) $selected_roles, true)); ?>>
                 <?php echo esc_html($name); ?>
             </label><br>
             <?php
@@ -321,7 +342,7 @@ class User_Reactivation_Settings {
                value="1" 
                <?php checked(1, $only_authors); ?>>
         <p class="description">
-            <?php esc_html_e('Only send emails to users who have published at least one post', 'recover-users'); ?>
+            <?php esc_html_e('Only send emails to users who have published at least one post', 'sesolibre-user-reactivation'); ?>
         </p>
         <?php
     }
@@ -335,7 +356,7 @@ class User_Reactivation_Settings {
                value="<?php echo esc_attr($sender_name); ?>"
                class="regular-text">
         <p class="description">
-            <?php esc_html_e('Name that will appear as the sender of the reactivation emails', 'recover-users'); ?>
+            <?php esc_html_e('Name that will appear as the sender of the reactivation emails', 'sesolibre-user-reactivation'); ?>
         </p>
         <?php
     }
@@ -349,7 +370,7 @@ class User_Reactivation_Settings {
                value="<?php echo esc_attr($sender_email); ?>"
                class="regular-text">
         <p class="description">
-            <?php esc_html_e('Email address that will be used as the sender of the reactivation emails', 'recover-users'); ?>
+            <?php esc_html_e('Email address that will be used as the sender of the reactivation emails', 'sesolibre-user-reactivation'); ?>
         </p>
         <?php
     }
@@ -373,10 +394,10 @@ class User_Reactivation_Settings {
             <hr>
 
             <div class="test-email-section">
-                <h2><?php esc_html_e('Test Email', 'recover-users'); ?></h2>
-                <p><?php esc_html_e('Send a test email to check your settings.', 'recover-users'); ?></p>
+                <h2><?php esc_html_e('Test Email', 'sesolibre-user-reactivation'); ?></h2>
+                <p><?php esc_html_e('Send a test email to check your settings.', 'sesolibre-user-reactivation'); ?></p>
                 <button type="button" id="send-test-email" class="button button-secondary">
-                    <?php esc_html_e('Send Test Email', 'recover-users'); ?>
+                    <?php esc_html_e('Send Test Email', 'sesolibre-user-reactivation'); ?>
                 </button>
                 <span class="spinner"></span>
                 <div id="test-result"></div>
@@ -385,10 +406,10 @@ class User_Reactivation_Settings {
             <hr>
 
             <div class="manual-send-section">
-                <h2><?php esc_html_e('Manual Email Send', 'recover-users'); ?></h2>
-                <p><?php esc_html_e('Click the button below to manually send reactivation emails to inactive users.', 'recover-users'); ?></p>
+                <h2><?php esc_html_e('Manual Email Send', 'sesolibre-user-reactivation'); ?></h2>
+                <p><?php esc_html_e('Click the button below to manually send reactivation emails to inactive users.', 'sesolibre-user-reactivation'); ?></p>
                 <button type="button" id="send-manual-emails" class="button button-primary">
-                    <?php esc_html_e('Send Emails Now', 'recover-users'); ?>
+                    <?php esc_html_e('Send Emails Now', 'sesolibre-user-reactivation'); ?>
                 </button>
                 <span class="spinner"></span>
                 <div id="manual-result"></div>
@@ -397,83 +418,28 @@ class User_Reactivation_Settings {
             <hr>
 
             <div class="cron-info-section">
-                <h2><?php esc_html_e('Automatic Email Status', 'recover-users'); ?></h2>
+                <h2><?php esc_html_e('Automatic Email Status', 'sesolibre-user-reactivation'); ?></h2>
                 <?php
+                $settings = user_reactivation_get_settings();
                 $next_run = wp_next_scheduled('user_reactivation_cron');
-                $options = get_option('user_reactivation_settings');
-                $auto_send = isset($options['auto_send']) ? $options['auto_send'] : 0;
+                $pending  = count(User_Reactivation_Email_Sender::get_queue());
                 ?>
                 <p>
-                    <strong><?php esc_html_e('Automatic sending:', 'recover-users'); ?></strong>
-                    <?php echo $auto_send ? esc_html__('Enabled', 'recover-users') : esc_html__('Disabled', 'recover-users'); ?>
+                    <strong><?php esc_html_e('Automatic sending:', 'sesolibre-user-reactivation'); ?></strong>
+                    <?php echo $settings['auto_send'] ? esc_html__('Enabled (weekly)', 'sesolibre-user-reactivation') : esc_html__('Disabled', 'sesolibre-user-reactivation'); ?>
                 </p>
                 <p>
-                    <strong><?php esc_html_e('Next scheduled run:', 'recover-users'); ?></strong>
-                    <?php error_log('Próxima ejecución: ' . gmdate('Y-m-d H:i:s', wp_next_scheduled('user_reactivation_cron'))); ?>
+                    <strong><?php esc_html_e('Next scheduled run:', 'sesolibre-user-reactivation'); ?></strong>
+                    <?php echo $next_run ? esc_html(wp_date(get_option('date_format') . ' ' . get_option('time_format'), $next_run)) : esc_html__('Not scheduled', 'sesolibre-user-reactivation'); ?>
                 </p>
-                <button type="button" id="check-cron-status" class="button button-secondary">
-                    <?php esc_html_e('Check Cron Status', 'recover-users'); ?>
-                </button>
-                <span class="spinner"></span>
-                <div id="cron-status-result"></div>
+                <p>
+                    <strong><?php esc_html_e('Emails waiting in the queue:', 'sesolibre-user-reactivation'); ?></strong>
+                    <?php echo esc_html(number_format_i18n($pending)); ?>
+                </p>
             </div>
         </div>
         <?php
     }
-
-    // AJAX Handlers
-    public function handle_test_email() {
-        check_ajax_referer('user_reactivation_nonce', 'nonce');
-
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error('Permission denied');
-            return;
-        }
-
-        $sent = User_Reactivation_Email_Sender::send_test_email();
-
-        if ($sent) {
-            wp_send_json_success(esc_html__('Test email sent successfully!', 'recover-users'));
-        } else {
-            wp_send_json_error(esc_html__('Failed to send test email.', 'recover-users'));
-        }
-    }
-
-    public function handle_manual_send() {
-        check_ajax_referer('user_reactivation_nonce', 'nonce');
-
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error('Permission denied');
-            return;
-        }
-
-        $result = User_Reactivation_Email_Sender::send_manual_emails();
-        wp_send_json_success($result);
-    }
-
-    public function handle_cron_check() {
-        check_ajax_referer('user_reactivation_nonce', 'nonce');
-
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error('Permission denied');
-            return;
-        }
-
-        $next_run = wp_next_scheduled('user_reactivation_cron');
-        $options = get_option('user_reactivation_settings');
-        $auto_send = isset($options['auto_send']) ? $options['auto_send'] : 0;
-
-        wp_send_json_success(array(
-            'auto_send' => $auto_send,
-            'next_run' => $next_run ? gmdate('Y-m-d H:i:s', $next_run) : 'Not scheduled',
-            'message' => sprintf(
-                'Automatic sending is %s. Next run scheduled for: %s',
-                $auto_send ? 'enabled' : 'disabled',
-                $next_run ? gmdate('Y-m-d H:i:s', $next_run) : 'Not scheduled'
-            )
-        ));
-    }
 }
 
-// Inicializar
 User_Reactivation_Settings::get_instance();

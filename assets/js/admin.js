@@ -1,4 +1,8 @@
 jQuery(document).ready(function($) {
+    function notice($target, type, text) {
+        $target.empty().append($('<div>', { 'class': 'notice notice-' + type }).append($('<p>').text(text)));
+    }
+
     // Test email button
     $('#send-test-email').on('click', function() {
         var $button = $(this);
@@ -16,16 +20,14 @@ jQuery(document).ready(function($) {
                 nonce: userReactivation.nonce
             },
             success: function(response) {
-                console.log('Test email response:', response);
-                if (response.success) {
-                    $result.html('<div class="notice notice-success"><p>' + response.data + '</p></div>');
+                        if (response.success) {
+                    notice($result, 'success', response.data);
                 } else {
-                    $result.html('<div class="notice notice-error"><p>' + (response.data || userReactivation.error) + '</p></div>');
+                    notice($result, 'error', response.data || userReactivation.error);
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                console.error('Ajax error:', jqXHR);
-                $result.html('<div class="notice notice-error"><p>' + userReactivation.error + '</p></div>');
+                notice($result, 'error', userReactivation.error);
             },
             complete: function() {
                 $button.prop('disabled', false);
@@ -55,16 +57,14 @@ jQuery(document).ready(function($) {
                 nonce: userReactivation.nonce
             },
             success: function(response) {
-                console.log('Manual send response:', response);
                 if (response.success) {
-                    $result.html('<div class="notice notice-success"><p>' + response.data.message + '</p></div>');
+                    notice($result, 'success', response.data.message);
                 } else {
-                    $result.html('<div class="notice notice-error"><p>' + (response.data || userReactivation.error) + '</p></div>');
+                    notice($result, 'error', response.data || userReactivation.error);
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                console.error('Ajax error:', jqXHR);
-                $result.html('<div class="notice notice-error"><p>' + userReactivation.error + '</p></div>');
+                notice($result, 'error', userReactivation.error);
             },
             complete: function() {
                 $button.prop('disabled', false);
